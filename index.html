@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="CricMaster Pro - Modern, Responsive, Full-Featured Cricket Score Management, Ball-by-Ball Live Scoring, Statistics, and Tournament Platform">
+  <meta name="keywords" content="cricket score, live cricket scoring, ball by ball, cricket tournament, cricket statistics, scorecard">
+  <title>CricMaster Pro — Modern Cricket Scoring & Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏏</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="logo-badge">🏏</div>
+        <div>
+          <div class="brand-title">CricMaster <span class="brand-tag">PRO</span></div>
+          <div style="font-size: 11px; color: #94a3b8;">Cricket Management OS</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li><a class="nav-item active" data-page="dashboard"><span class="nav-icon">📊</span> Dashboard</a></li>
+        <li><a class="nav-item" data-page="live-match"><span class="nav-icon">⚡</span> Live Scoring</a></li>
+        <li><a class="nav-item" data-page="matches"><span class="nav-icon">📋</span> Match History</a></li>
+        <li><a class="nav-item" data-page="teams"><span class="nav-icon">🛡️</span> Teams</a></li>
+        <li><a class="nav-item" data-page="players"><span class="nav-icon">🏃</span> Players</a></li>
+        <li><a class="nav-item" data-page="tournaments"><span class="nav-icon">🏆</span> Tournaments</a></li>
+        <li><a class="nav-item" data-page="test-suite"><span class="nav-icon">🧪</span> Engine Test Suite</a></li>
+        <li><a class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Backup & Settings</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher">
+          <label class="role-label" for="userRoleSelect">Active User Role</label>
+          <select id="userRoleSelect" class="role-select">
+            <option value="Admin">Admin (Full Control)</option>
+            <option value="Scorer">Scorer (Match Scoring)</option>
+            <option value="Viewer">Viewer (Read Only)</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <!-- Top Application Header -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearchInput" class="search-input" placeholder="Search players, teams, matches...">
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <button class="live-badge-btn" id="btnTopLiveMatch">
+            <span class="live-dot"></span> LIVE MATCH
+          </button>
+          <button class="btn-new-match" id="btnOpenNewMatchWizard">
+            <span>+</span> New Match
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Views Wrapper -->
+      <main class="page-content" id="mainContent">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: DASHBOARD                          -->
+        <!-- ========================================== -->
+        <section id="viewDashboard" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Cricket Command Center</h1>
+              <p class="page-subtitle">Live match status, team analytics, and recent tournament fixtures</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn btn-secondary" id="btnExportAllDataCSV">📥 Export Stats (CSV)</button>
+              <button class="btn btn-primary" id="btnQuickCreateMatch">🏏 Create Match</button>
+            </div>
+          </div>
+
+          <!-- Quick Actions Ribbon -->
+          <div class="quick-actions-bar">
+            <div class="quick-actions-left">
+              <h3>Fast Tournament & Match Operations</h3>
+              <p>Create teams, launch playing XI matches, and track live ball-by-ball scoring.</p>
+            </div>
+            <div class="quick-actions-buttons">
+              <button class="btn-pill" id="qaBtnCreateTeam">🛡️ Create Team</button>
+              <button class="btn-pill" id="qaBtnAddPlayer">🏃 Add Player</button>
+              <button class="btn-pill" id="qaBtnLiveMatch">⚡ Continue Live Match</button>
+              <button class="btn-pill" id="qaBtnMatchHistory">📋 View History</button>
+            </div>
+          </div>
+
+          <!-- Metrics Row -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background:#ecfdf5; color:#059669;">🛡️</div>
+              <div class="metric-info">
+                <div class="metric-value" id="metricTotalTeams">4</div>
+                <div class="metric-title">Active Teams</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background:#eff6ff; color:#2563eb;">🏃</div>
+              <div class="metric-info">
+                <div class="metric-value" id="metricTotalPlayers">44</div>
+                <div class="metric-title">Registered Players</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background:#fef3c7; color:#d97706;">🏆</div>
+              <div class="metric-info">
+                <div class="metric-value" id="metricTotalMatches">6</div>
+                <div class="metric-title">Total Matches</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background:#f3e8ff; color:#7c3aed;">👑</div>
+              <div class="metric-info">
+                <div class="metric-value" id="metricTopScorer">V. Kohli (7263)</div>
+                <div class="metric-title">Leading Run Scorer</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="dashboard-grid">
+            <!-- Left Column: Live Card + Recent Matches -->
+            <div>
+              <!-- Featured Live Match Card -->
+              <div class="card" id="dashboardLiveCard">
+                <div class="card-header" style="background:#072214; color:#fff;">
+                  <div class="card-title" style="color:#fff;">
+                    <span class="live-dot"></span> Active Live Match
+                  </div>
+                  <span style="font-size:12px; color:#a7f3d0; font-weight:600;" id="dashLiveMatchFormat">T20 • 20 Overs</span>
+                </div>
+                <div class="card-body" id="dashLiveMatchBody">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+
+              <!-- Recent Matches -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">📋 Recent Matches</div>
+                  <button class="btn btn-secondary" style="padding:4px 10px; font-size:12px;" id="btnViewAllMatches">View All</button>
+                </div>
+                <div class="card-body" style="padding: 12px 20px;" id="dashRecentMatchesList">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Top Players & Standings Preview -->
+            <div>
+              <!-- Points Table Preview -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🏆 Premier League Standings</div>
+                </div>
+                <div class="card-body" style="padding:0;" id="dashPointsTable">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+
+              <!-- Top Performers -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🌟 Top Performers</div>
+                </div>
+                <div class="card-body" id="dashTopPerformers">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: LIVE MATCH SCORING ARENA           -->
+        <!-- ========================================== -->
+        <section id="viewLiveMatch" class="view-section" style="display:none;">
+          <div class="live-arena">
+            <!-- Live Match Header Banner -->
+            <div class="arena-hero" id="liveArenaHero">
+              <div class="arena-meta-row">
+                <div class="match-headline" id="liveMatchHeadline">Chennai Warriors vs Bengaluru Kings • M. Chinnaswamy Stadium</div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <button class="btn btn-secondary" style="padding:4px 10px; font-size:12px; background:rgba(255,255,255,0.2); color:#fff; border:none;" id="btnLiveScorecardPDF">📄 PDF Scorecard</button>
+                  <span class="match-status-pill" id="liveMatchStatusPill"><span class="live-dot"></span> LIVE 2ND INNINGS</span>
+                </div>
+              </div>
+
+              <div class="arena-score-board">
+                <div>
+                  <div class="batting-team-title" id="liveBattingTeamName">Bengaluru Kings</div>
+                  <div class="hero-runs-wickets" id="liveHeroScore">142/4</div>
+                  <div class="hero-overs-crr">
+                    <span>Overs: <strong id="liveHeroOvers">17.3</strong> / <span id="liveHeroTotalOvers">20</span></span>
+                    <span>CRR: <strong id="liveHeroCRR">8.11</strong></span>
+                    <span id="liveHeroRRRWrapper">RRR: <strong id="liveHeroRRR" style="color:var(--accent-gold);">13.60</strong></span>
+                  </div>
+                </div>
+
+                <div style="text-align: right;">
+                  <div id="liveDefendingScoreSnippet" style="color:#cbd5e1; font-size:13px; margin-bottom: 6px;">1st Innings: CW 175/6 (20 ov)</div>
+                  <div class="chase-target-pill" id="liveHeroTargetPill">TARGET: 176</div>
+                </div>
+              </div>
+
+              <!-- Chase Equation Pill -->
+              <div class="chase-equation-banner" id="liveChaseBanner">
+                <span id="liveChaseText">Need 34 runs from 15 balls to win</span>
+                <span style="font-size:12px; color:#fff;" id="liveProjectedScore">Projected Score: 162</span>
+              </div>
+            </div>
+
+            <!-- Arena Two Column Grid -->
+            <div class="arena-grid">
+              <!-- Left Column: Live Batsmen, Bowler, Over Tracker, Scorecard Tabs -->
+              <div>
+                <!-- Current Batsmen Card -->
+                <div class="card" style="margin-bottom:16px;">
+                  <div class="card-header" style="padding:10px 16px;">
+                    <div class="card-title" style="font-size:14px;">🏏 Current Batsmen</div>
+                    <button class="btn btn-secondary" style="padding:3px 8px; font-size:11px;" id="btnSwapStrikeManually" title="Manually swap active striker">🔄 Swap Strike</button>
+                  </div>
+                  <div class="card-body" style="padding: 0;">
+                    <table class="live-stats-table">
+                      <thead>
+                        <tr>
+                          <th>Batter</th>
+                          <th>R</th>
+                          <th>B</th>
+                          <th>4s</th>
+                          <th>6s</th>
+                          <th>SR</th>
+                        </tr>
+                      </thead>
+                      <tbody id="liveBatsmenTableBody">
+                        <!-- Injected via JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Current Bowler Card -->
+                <div class="card" style="margin-bottom:16px;">
+                  <div class="card-header" style="padding:10px 16px;">
+                    <div class="card-title" style="font-size:14px;">🎯 Current Bowler</div>
+                    <button class="btn btn-secondary" style="padding:3px 8px; font-size:11px;" id="btnChangeBowlerModal">🔁 Change Bowler</button>
+                  </div>
+                  <div class="card-body" style="padding: 0;">
+                    <table class="live-stats-table">
+                      <thead>
+                        <tr>
+                          <th>Bowler</th>
+                          <th>O</th>
+                          <th>M</th>
+                          <th>R</th>
+                          <th>W</th>
+                          <th>Econ</th>
+                          <th>Dots</th>
+                        </tr>
+                      </thead>
+                      <tbody id="liveBowlerTableBody">
+                        <!-- Injected via JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Visual Over Tracker Card -->
+                <div class="over-tracker-card" style="margin-bottom:16px;">
+                  <div class="over-tracker-header">
+                    <span id="overTrackerTitle">Current Over (Over 18)</span>
+                    <span>Over Total: <strong id="overTrackerTotalRuns" style="color:var(--primary-dark);">2 runs</strong></span>
+                  </div>
+                  <div class="over-balls-trail" id="liveOverBallsTrail">
+                    <!-- Color-coded ball badges injected via JS -->
+                  </div>
+                </div>
+
+                <!-- Tabbed Detailed Scorecard Section -->
+                <div class="card">
+                  <div class="tab-nav" id="liveMatchTabsNav" style="padding: 0 16px; margin-bottom: 0;">
+                    <button class="tab-btn active" data-tab="tabCommentary">🎙️ Commentary</button>
+                    <button class="tab-btn" data-tab="tabBattingScorecard">📊 Full Scorecard</button>
+                    <button class="tab-btn" data-tab="tabPartnerships">🤝 Partnerships</button>
+                    <button class="tab-btn" data-tab="tabFallOfWickets">📉 Fall of Wickets</button>
+                  </div>
+
+                  <div class="card-body">
+                    <!-- Tab: Live Commentary -->
+                    <div id="tabCommentary" class="tab-pane active">
+                      <div class="commentary-feed" id="liveCommentaryFeed">
+                        <!-- Injected via JS -->
+                      </div>
+                    </div>
+
+                    <!-- Tab: Full Scorecard -->
+                    <div id="tabBattingScorecard" class="tab-pane">
+                      <div id="fullScorecardContent">
+                        <!-- Injected via JS -->
+                      </div>
+                    </div>
+
+                    <!-- Tab: Partnerships -->
+                    <div id="tabPartnerships" class="tab-pane">
+                      <div id="partnershipsContent">
+                        <!-- Injected via JS -->
+                      </div>
+                    </div>
+
+                    <!-- Tab: Fall of Wickets -->
+                    <div id="tabFallOfWickets" class="tab-pane">
+                      <div id="fallOfWicketsContent">
+                        <!-- Injected via JS -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Tactile Scoring Control Keypad -->
+              <div>
+                <div class="scoring-panel" id="scoringControlPanel">
+                  <div class="scoring-panel-header">
+                    <div class="scoring-panel-title">⚡ Live Scoring Control</div>
+                    <span id="scorerRoleBadge" style="font-size:11px; background:#ecfdf5; color:#065f46; font-weight:700; padding:2px 8px; border-radius:var(--radius-full);">SCORER ACTIVE</span>
+                  </div>
+
+                  <!-- Standard Run Buttons -->
+                  <div class="score-keypad-grid">
+                    <button class="score-btn score-btn-dot" data-action="score" data-runs="0" title="Dot Ball">0</button>
+                    <button class="score-btn score-btn-run" data-action="score" data-runs="1" title="1 Run">1</button>
+                    <button class="score-btn score-btn-run" data-action="score" data-runs="2" title="2 Runs">2</button>
+                    <button class="score-btn score-btn-run" data-action="score" data-runs="3" title="3 Runs">3</button>
+                    <button class="score-btn score-btn-four" data-action="score" data-runs="4" title="4 Runs (Boundary)">4</button>
+                    <button class="score-btn score-btn-run" data-action="score" data-runs="5" title="5 Runs">5</button>
+                    <button class="score-btn score-btn-six" data-action="score" data-runs="6" title="6 Runs (Six)">6</button>
+                    <button class="score-btn score-btn-wicket" id="btnOpenWicketModal" title="Wicket Dismissal">🔴 WICKET</button>
+                  </div>
+
+                  <!-- Extras Grid -->
+                  <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Extras & Irregular Deliveries</div>
+                  <div class="extras-grid">
+                    <button class="extra-btn" id="btnScoreWide" title="Wide Ball (+1 extra)">WIDE (1)</button>
+                    <button class="extra-btn" id="btnScoreNoBall" title="No Ball (+1 extra)">NO BALL</button>
+                    <button class="extra-btn" id="btnScoreBye" title="Bye Runs">BYE</button>
+                    <button class="extra-btn" id="btnScoreLegBye" title="Leg Bye Runs">LEG BYE</button>
+                  </div>
+
+                  <!-- Undo / Redo / Ball Edit Actions -->
+                  <div class="control-actions-row">
+                    <button class="btn-ctrl" id="btnUndoBall" title="Undo Last Ball">↩️ Undo</button>
+                    <button class="btn-ctrl" id="btnRedoBall" title="Redo Ball">↪️ Redo</button>
+                    <button class="btn-ctrl" id="btnOpenEditBallModal" title="Edit Previous Delivery">✏️ Edit Ball</button>
+                    <button class="btn-ctrl btn-ctrl-danger" id="btnEndInningsManually" title="Complete / End Innings">🏁 End Innings</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: MATCH HISTORY                      -->
+        <!-- ========================================== -->
+        <section id="viewMatches" class="view-section" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Match History & Scorecards</h1>
+              <p class="page-subtitle">Comprehensive archive of all completed, tie, and ongoing cricket matches</p>
+            </div>
+            <button class="btn btn-primary" id="btnHistoryNewMatch">+ New Match</button>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="card" style="padding:14px 20px; margin-bottom:20px;">
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
+              <div style="flex: 1; min-width: 200px;">
+                <input type="text" id="matchFilterSearch" class="form-control" placeholder="Filter by team name, tournament, or venue...">
+              </div>
+              <div style="width: 160px;">
+                <select id="matchFilterFormat" class="form-control">
+                  <option value="ALL">All Formats</option>
+                  <option value="T20">T20</option>
+                  <option value="ODI">ODI</option>
+                  <option value="T10">T10</option>
+                </select>
+              </div>
+              <div style="width: 160px;">
+                <select id="matchFilterStatus" class="form-control">
+                  <option value="ALL">All Statuses</option>
+                  <option value="COMPLETED">Completed</option>
+                  <option value="IN_PROGRESS">Live / Active</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matches Grid -->
+          <div id="matchesHistoryList">
+            <!-- Injected via JS -->
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 4: TEAMS MANAGEMENT                   -->
+        <!-- ========================================== -->
+        <section id="viewTeams" class="view-section" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Teams Management</h1>
+              <p class="page-subtitle">Configure cricket clubs, captains, coaches, and player squad rosters</p>
+            </div>
+            <button class="btn btn-primary" id="btnOpenCreateTeamModal">+ Create New Team</button>
+          </div>
+
+          <div class="metrics-grid" id="teamsGridList" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <!-- Injected via JS -->
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 5: PLAYERS MANAGEMENT                 -->
+        <!-- ========================================== -->
+        <section id="viewPlayers" class="view-section" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Players & Statistics Roster</h1>
+              <p class="page-subtitle">Detailed profiles, career records, batting strike rates, and bowling economies</p>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-secondary" id="btnExportPlayersCSV">📥 Export Players CSV</button>
+              <button class="btn btn-primary" id="btnOpenCreatePlayerModal">+ Add New Player</button>
+            </div>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="card" style="padding:14px 20px; margin-bottom:20px;">
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <div style="flex: 1; min-width:200px;">
+                <input type="text" id="playerFilterSearch" class="form-control" placeholder="Search players by name, jersey number, or team...">
+              </div>
+              <div style="width:180px;">
+                <select id="playerFilterRole" class="form-control">
+                  <option value="ALL">All Roles</option>
+                  <option value="Batsman">Batsman</option>
+                  <option value="Bowler">Bowler</option>
+                  <option value="All-rounder">All-rounder</option>
+                  <option value="Wicketkeeper">Wicketkeeper</option>
+                </select>
+              </div>
+              <div style="width:180px;">
+                <select id="playerFilterTeam" class="form-control">
+                  <option value="ALL">All Teams</option>
+                  <option value="t_cw">Chennai Warriors</option>
+                  <option value="t_bk">Bengaluru Kings</option>
+                  <option value="t_mt">Mumbai Titans</option>
+                  <option value="t_dr">Delhi Royals</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Players Table -->
+          <div class="card">
+            <div class="card-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>Role</th>
+                    <th>Matches</th>
+                    <th>Runs</th>
+                    <th>Avg</th>
+                    <th>SR</th>
+                    <th>Wkts</th>
+                    <th>Econ</th>
+                    <th style="text-align:center;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="playersTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 6: TOURNAMENTS & POINTS TABLE         -->
+        <!-- ========================================== -->
+        <section id="viewTournaments" class="view-section" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Tournaments & Standings</h1>
+              <p class="page-subtitle">Tournament schedule, Net Run Rate (NRR) computation, and points table</p>
+            </div>
+            <button class="btn btn-secondary" id="btnExportTournamentCSV">📥 Export Points Table</button>
+          </div>
+
+          <div class="card" style="margin-bottom:24px;">
+            <div class="card-header">
+              <div class="card-title">🏆 Premier Cricket League 2026 — Points Table</div>
+              <span style="font-size:12px; color:var(--text-muted);">Top 2 qualify for Final</span>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pos</th>
+                    <th>Team</th>
+                    <th style="text-align:right;">P</th>
+                    <th style="text-align:right;">W</th>
+                    <th style="text-align:right;">L</th>
+                    <th style="text-align:right;">T</th>
+                    <th style="text-align:right;">NR</th>
+                    <th style="text-align:right; font-weight:800;">Pts</th>
+                    <th style="text-align:right;">NRR</th>
+                  </tr>
+                </thead>
+                <tbody id="tournamentsPointsTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 7: AUTOMATED TEST SUITE               -->
+        <!-- ========================================== -->
+        <section id="viewTestSuite" class="view-section" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Cricket Engine Automated Test Suite</h1>
+              <p class="page-subtitle">Automated verification of ICC/MCC cricket scoring laws, legal balls, strike rotation, and replay logic</p>
+            </div>
+            <button class="btn btn-primary" id="btnRunAutomatedTests">▶ Run All Tests</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧪 16 Verification Rules & Assertions</div>
+              <span id="testSummaryBadge" style="font-weight:700; color:var(--primary-dark);">Status: Ready</span>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:60px;">#</th>
+                    <th>Test Name</th>
+                    <th style="width:120px;">Result</th>
+                    <th>Details & Assertions</th>
+                  </tr>
+                </thead>
+                <tbody id="testResultsTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 8: BACKUP & SETTINGS                  -->
+        <!-- ========================================== -->
+        <section id="viewSettings" class="view-section" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">System Settings & Data Management</h1>
+              <p class="page-subtitle">Export/Import database JSON backups, manage persistence, and reset defaults</p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">💾 Backup & Restore Database</div>
+              </div>
+              <div class="card-body">
+                <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">Download a complete JSON backup of all teams, 44 players, matches, balls, and tournaments.</p>
+                <div style="display:flex; gap:12px; margin-bottom:20px;">
+                  <button class="btn btn-primary" id="btnDownloadBackupJSON">📥 Download JSON Backup</button>
+                  <label class="btn btn-secondary" style="cursor:pointer;">
+                    📤 Restore from JSON
+                    <input type="file" id="inputRestoreJSON" accept=".json" style="display:none;">
+                  </label>
+                </div>
+
+                <div style="border-top:1px solid var(--border-light); padding-top:16px;">
+                  <h4 style="font-size:14px; color:var(--danger); margin-bottom:6px;">⚠️ Factory Reset</h4>
+                  <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Reset all teams, players, matches, and restore the initial seed demonstration dataset.</p>
+                  <button class="btn btn-danger" id="btnResetSeedData">🔄 Reset to Default Seed Data</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">ℹ️ System Specifications</div>
+              </div>
+              <div class="card-body" style="font-size:13px; line-height:1.8;">
+                <div><strong>Engine Version:</strong> CricMaster Engine v2.4 (Deterministic)</div>
+                <div><strong>Storage Mode:</strong> LocalStorage + StorageEvent Multi-Tab Sync</div>
+                <div><strong>Delivery Accounting:</strong> Legal balls accounting (ov.balls format)</div>
+                <div><strong>Strike Engine:</strong> MCC Law 18/21 automated rotation</div>
+                <div><strong>Quota Engine:</strong> Ceil(totalOvers / 5) max over quota enforcement</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: MULTI-STEP MATCH CREATION WIZARD                  -->
+  <!-- ======================================================== -->
+  <div class="modal-backdrop" id="wizardMatchModal">
+    <div class="modal-box" style="max-width: 720px;">
+      <div class="modal-header">
+        <div class="modal-title">🏏 Create New Cricket Match</div>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Steps Indicator -->
+        <div class="wizard-steps">
+          <div class="wizard-step active" id="wizStep1Indicator">
+            <div class="step-num">1</div>
+            <div class="step-label">Teams</div>
+          </div>
+          <div class="wizard-step" id="wizStep2Indicator">
+            <div class="step-num">2</div>
+            <div class="step-label">Details</div>
+          </div>
+          <div class="wizard-step" id="wizStep3Indicator">
+            <div class="step-num">3</div>
+            <div class="step-label">Playing XI</div>
+          </div>
+          <div class="wizard-step" id="wizStep4Indicator">
+            <div class="step-num">4</div>
+            <div class="step-label">Toss</div>
+          </div>
+          <div class="wizard-step" id="wizStep5Indicator">
+            <div class="step-num">5</div>
+            <div class="step-label">Openers</div>
+          </div>
+        </div>
+
+        <!-- Step 1: Select Teams -->
+        <div id="wizStep1" class="wizard-content">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="wizTeamASelect">Team A (Home)</label>
+              <select id="wizTeamASelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wizTeamBSelect">Team B (Away)</label>
+              <select id="wizTeamBSelect" class="form-control"></select>
+            </div>
+          </div>
+          <p id="wizTeamError" style="color:var(--danger); font-size:12px; display:none;">⚠️ Please select two different teams.</p>
+        </div>
+
+        <!-- Step 2: Match Details -->
+        <div id="wizStep2" class="wizard-content" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="wizMatchName">Match Name / Title</label>
+            <input type="text" id="wizMatchName" class="form-control" value="League Match">
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="wizFormat">Match Format</label>
+              <select id="wizFormat" class="form-control">
+                <option value="T20">T20 (20 Overs)</option>
+                <option value="T10">T10 (10 Overs)</option>
+                <option value="ODI">ODI / 50 Overs</option>
+                <option value="CUSTOM">Custom Overs</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wizTotalOvers">Overs per Innings</label>
+              <input type="number" id="wizTotalOvers" class="form-control" value="20" min="1" max="50">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="wizVenue">Venue / Ground</label>
+              <input type="text" id="wizVenue" class="form-control" value="M. Chinnaswamy Stadium, Bengaluru">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wizDate">Match Date</label>
+              <input type="date" id="wizDate" class="form-control">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Playing XI Selection -->
+        <div id="wizStep3" class="wizard-content" style="display:none;">
+          <div style="font-size:13px; font-weight:700; margin-bottom:10px; color:var(--primary-dark);">
+            Select exactly 11 players for each team:
+          </div>
+          <div class="form-grid">
+            <div>
+              <div style="font-weight:700; font-size:13px; margin-bottom:6px;" id="wizTeamALabel">Team A Squad (0/11)</div>
+              <div class="squad-selection-list" id="wizTeamASquadList"></div>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:13px; margin-bottom:6px;" id="wizTeamBLabel">Team B Squad (0/11)</div>
+              <div class="squad-selection-list" id="wizTeamBSquadList"></div>
+            </div>
+          </div>
+          <p id="wizPlayingXIError" style="color:var(--danger); font-size:12px; margin-top:8px; display:none;">⚠️ Please select exactly 11 players for both teams.</p>
+        </div>
+
+        <!-- Step 4: Toss & Decision -->
+        <div id="wizStep4" class="wizard-content" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">Who won the toss?</label>
+            <div style="display:flex; gap:16px;">
+              <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+                <input type="radio" name="wizTossWinner" value="TEAM_A" checked> <span id="wizTossTeamALabel">Team A</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+                <input type="radio" name="wizTossWinner" value="TEAM_B"> <span id="wizTossTeamBLabel">Team B</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Toss Decision</label>
+            <div style="display:flex; gap:16px;">
+              <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+                <input type="radio" name="wizTossDecision" value="Bat" checked> Bat First
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+                <input type="radio" name="wizTossDecision" value="Bowl"> Bowl First
+              </label>
+            </div>
+          </div>
+
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; padding:12px; border-radius:var(--radius-md); font-size:13px; color:#065f46; font-weight:600;" id="wizBattingFirstPreview">
+            Team A will bat first in the 1st innings.
+          </div>
+        </div>
+
+        <!-- Step 5: Select Openers & Opening Bowler -->
+        <div id="wizStep5" class="wizard-content" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="wizStrikerSelect">Opening Striker</label>
+              <select id="wizStrikerSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wizNonStrikerSelect">Opening Non-Striker</label>
+              <select id="wizNonStrikerSelect" class="form-control"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wizOpeningBowlerSelect">Opening Bowler (Opponent)</label>
+            <select id="wizOpeningBowlerSelect" class="form-control"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnWizBack" style="display:none;">Back</button>
+        <button class="btn btn-primary" id="btnWizNext">Continue</button>
+        <button class="btn btn-success" id="btnWizStartMatch" style="display:none;">🚀 Start Live Match</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: WICKET DISMISSAL                                  -->
+  <!-- ======================================================== -->
+  <div class="modal-backdrop" id="modalWicket">
+    <div class="modal-box">
+      <div class="modal-header" style="background:#fef2f2;">
+        <div class="modal-title" style="color:#991b1b;">🔴 Record Wicket Dismissal</div>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="wicketTypeSelect">Wicket Dismissal Type</label>
+          <select id="wicketTypeSelect" class="form-control">
+            <option value="Caught">Caught</option>
+            <option value="Bowled">Bowled</option>
+            <option value="LBW">LBW (Leg Before Wicket)</option>
+            <option value="Run Out">Run Out</option>
+            <option value="Stumped">Stumped</option>
+            <option value="Hit Wicket">Hit Wicket</option>
+            <option value="Retired Hurt">Retired Hurt</option>
+            <option value="Retired Out">Retired Out</option>
+            <option value="Obstructing the Field">Obstructing the Field</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="wicketDismissedBatsmanSelect">Dismissed Batsman</label>
+          <select id="wicketDismissedBatsmanSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group" id="wicketFielderGroup">
+          <label class="form-label" for="wicketFielderSelect">Fielder Involved (Caught / Run Out / Stumped)</label>
+          <select id="wicketFielderSelect" class="form-control">
+            <option value="">None / Unassisted</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="wicketIncomingBatsmanGroup">
+          <label class="form-label" for="wicketIncomingBatsmanSelect">Select Incoming Batsman</label>
+          <select id="wicketIncomingBatsmanSelect" class="form-control"></select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-danger" id="btnConfirmWicket">Confirm Wicket</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: CHANGE BOWLER                                     -->
+  <!-- ======================================================== -->
+  <div class="modal-backdrop" id="modalChangeBowler">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🎯 Select Next Bowler</div>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+          Note: Cricket rules prevent a bowler from bowling consecutive overs. Maximum quota per bowler applies.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="nextBowlerSelect">Eligible Bowlers</label>
+          <select id="nextBowlerSelect" class="form-control"></select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmChangeBowler">Confirm Bowler</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: EDIT / CORRECT BALL                               -->
+  <!-- ======================================================== -->
+  <div class="modal-backdrop" id="modalEditBall">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">✏️ Correct / Edit Historical Delivery</div>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="editBallSelectIndex">Select Delivery to Edit</label>
+          <select id="editBallSelectIndex" class="form-control"></select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="editBallBatRuns">Runs off Bat</label>
+            <select id="editBallBatRuns" class="form-control">
+              <option value="0">0 (Dot)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4 (Boundary)</option>
+              <option value="5">5</option>
+              <option value="6">6 (Six)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editBallExtraType">Extra Type</label>
+            <select id="editBallExtraType" class="form-control">
+              <option value="None">None (Legal Delivery)</option>
+              <option value="Wide">Wide</option>
+              <option value="No Ball">No Ball</option>
+              <option value="Bye">Bye</option>
+              <option value="Leg Bye">Leg Bye</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editBallCommentary">Custom Commentary</label>
+          <input type="text" id="editBallCommentary" class="form-control">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmEditBall">Save & Recalculate State</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: GLOBAL SEARCH OVERLAY                             -->
+  <!-- ======================================================== -->
+  <div class="modal-backdrop" id="modalGlobalSearch">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title">🔍 Search Results</div>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="globalSearchResultsBody">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: CREATE TEAM                                       -->
+  <!-- ======================================================== -->
+  <div class="modal-backdrop" id="modalCreateTeam">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🛡️ Create / Edit Team</div>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="teamFormName">Team Name</label>
+          <input type="text" id="teamFormName" class="form-control" placeholder="e.g. Hyderabad Strikers">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="teamFormShort">Short Name / Code</label>
+            <input type="text" id="teamFormShort" class="form-control" placeholder="e.g. HS">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="teamFormLogo">Emoji Logo / Icon</label>
+            <input type="text" id="teamFormLogo" class="form-control" value="🦅">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="teamFormCoach">Head Coach</label>
+            <input type="text" id="teamFormCoach" class="form-control" placeholder="e.g. Brian Lara">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="teamFormCountry">Country / Region</label>
+            <input type="text" id="teamFormCountry" class="form-control" value="India">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="btnSaveTeamForm">Save Team</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- MODAL: CREATE / EDIT PLAYER                              -->
+  <!-- ======================================================== -->
+  <div class="modal-backdrop" id="modalCreatePlayer">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🏃 Add / Edit Player</div>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="playerFormName">Player Full Name</label>
+          <input type="text" id="playerFormName" class="form-control" placeholder="e.g. Shubman Gill">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="playerFormTeam">Associated Team</label>
+            <select id="playerFormTeam" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="playerFormJersey">Jersey Number</label>
+            <input type="number" id="playerFormJersey" class="form-control" value="77" min="1" max="999">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="playerFormRole">Player Role</label>
+            <select id="playerFormRole" class="form-control">
+              <option value="Batsman">Batsman</option>
+              <option value="Bowler">Bowler</option>
+              <option value="All-rounder">All-rounder</option>
+              <option value="Wicketkeeper">Wicketkeeper</option>
+              <option value="Wicketkeeper-batsman">Wicketkeeper-batsman</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="playerFormBatStyle">Batting Style</label>
+            <select id="playerFormBatStyle" class="form-control">
+              <option value="Right Handed">Right Handed</option>
+              <option value="Left Handed">Left Handed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="playerFormBowlStyle">Bowling Style</label>
+          <select id="playerFormBowlStyle" class="form-control">
+            <option value="Right-arm fast">Right-arm fast</option>
+            <option value="Right-arm fast-medium">Right-arm fast-medium</option>
+            <option value="Right-arm off break">Right-arm off break</option>
+            <option value="Right-arm leg break">Right-arm leg break</option>
+            <option value="Left-arm fast-medium">Left-arm fast-medium</option>
+            <option value="Slow left-arm orthodox">Slow left-arm orthodox</option>
+            <option value="None / Not Applicable">None / Not Applicable</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="btnSavePlayerForm">Save Player</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Toast Notifications Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/cricket-engine.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
